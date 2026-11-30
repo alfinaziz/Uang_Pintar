@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RuangUang">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>RuangUang — Pengelola Keuangan Pribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <button type="button" class="brand" data-slide="dashboard">
+        <span class="brand-mark">R</span>
+        <span><strong>ruang<span>uang</span></strong><small>PERSONAL FINANCE</small></span>
+      </button>
+
+      <button type="button" class="side-user-card" data-open-profile title="Ubah nama & profil">
+        <span class="user-avatar small" id="sideAvatar">R</span>
+        <span class="side-user-info">
+          <strong id="sideUserName">Sahabat RuangUang</strong>
+          <small>Ketuk untuk ubah profil</small>
+        </span>
+        <span class="side-edit-icon">✎</span>
+      </button>
+
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-link active" data-slide="dashboard"><span class="nav-icon">▦</span> Ringkasan</button>
+        <button type="button" class="nav-link" data-slide="transactions"><span class="nav-icon">↕</span> Transaksi</button>
+        <button type="button" class="nav-link" data-slide="budget"><span class="nav-icon">◷</span> Anggaran</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Uang terarah,<br>hidup lebih tenang.</strong>
+        <p>Catat pengeluaran kecil hari ini agar kondisi keuangan lebih mudah dipantau.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> Data tersimpan di perangkat ini
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+          <div>
+            <p class="eyebrow" id="todayLabel">PENGELOLA KEUANGAN PRIBADI</p>
+            <h1 id="pageTitle">Ringkasan keuangan</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="month-select-wrap">
+            <span>Periode</span>
+            <input type="month" id="monthPicker" aria-label="Pilih periode bulan">
+          </div>
+          <button type="button" class="profile-chip-btn" data-open-profile title="Ubah profil">
+            <span class="chip-avatar" id="topAvatar">R</span>
+            <span id="topUserName">Profil</span>
+          </button>
+          <button type="button" class="install-btn" id="installBtn" hidden>↓ Pasang aplikasi</button>
+          <button type="button" class="primary-btn" id="openExpenseModal"><span>＋</span> Catat transaksi</button>
+        </div>
+      </header>
+
+      <div class="mobile-period-bar">
+        <span class="date-chip-inline" id="mobileDateChip">—</span>
+        <input type="month" id="monthPickerMobile" aria-label="Pilih bulan">
+      </div>
+
+      <!-- TAB SWITCHER SLIDE -->
+      <div class="slide-switcher" role="tablist" aria-label="Pindah slide halaman">
+        <button type="button" class="slide-tab active" data-slide="dashboard" role="tab" aria-selected="true">
+          <span>▦</span> Ringkasan
+        </button>
+        <button type="button" class="slide-tab" data-slide="transactions" role="tab" aria-selected="false">
+          <span>↕</span> Transaksi <em class="tab-badge" id="tabTxBadge">0</em>
+        </button>
+        <button type="button" class="slide-tab" data-slide="budget" role="tab" aria-selected="false">
+          <span>◷</span> Anggaran
+        </button>
+      </div>
+
+      <!-- VIEWPORT SLIDES -->
+      <div class="slides-viewport">
+
+        <!-- SLIDE 1: RINGKASAN -->
+        <section class="view-slide active" id="view-dashboard" data-view="dashboard">
+          <div class="welcome-banner">
+            <div class="welcome-glow glow-1"></div>
+            <div class="welcome-glow glow-2"></div>
+            <div class="welcome-left">
+              <button type="button" class="user-avatar avatar-btn" id="heroAvatar" data-open-profile title="Ubah profil">R</button>
+              <div>
+                <div class="greeting-top">
+                  <span class="greeting-pill" id="greetingTimeBadge">Selamat datang</span>
+                  <button type="button" class="edit-name-btn" data-open-profile>✎ Ubah nama</button>
+                </div>
+                <h2 id="greetingTitle">Halo! 👋</h2>
+                <p id="greetingSubtitle">Yuk, pantau kondisi keuanganmu bulan ini agar tetap sehat.</p>
+              </div>
+            </div>
+            <div class="welcome-right">
+              <div class="date-chip" id="dateChip">—</div>
+            </div>
+          </div>
+
+          <section class="summary-grid">
+            <article class="summary-card balance-card">
+              <div class="summary-top"><span>Total saldo</span><span class="summary-icon">◈</span></div>
+              <div class="summary-value" id="totalBalance">Rp0</div>
+              <div class="summary-foot"><span class="mini-dot light"></span> Akumulasi semua pemasukan &amp; pengeluaran</div>
+            </article>
+            <article class="summary-card income-card">
+              <div class="summary-top"><span>Pemasukan bulan ini</span><span class="summary-icon">↙</span></div>
+              <div class="summary-value" id="totalIncome">Rp0</div>
+              <div class="summary-foot"><span class="trend-up">↗</span> Uang yang masuk pada periode ini</div>
+            </article>
+            <article class="summary-card expense-card">
+              <div class="summary-top"><span>Pengeluaran bulan ini</span><span class="summary-icon">↗</span></div>
+              <div class="summary-value" id="totalExpense">Rp0</div>
+              <div class="summary-foot"><span class="trend-down">↘</span> Uang yang digunakan pada periode ini</div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="panel spending-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">PANTAU ARUS KAS</p><h3>Grafik pemasukan &amp; pengeluaran</h3></div>
+                <span class="panel-tag" id="chartMonth">Bulan ini</span>
+              </div>
+              <div class="chart-area">
+                <div class="chart-y-labels" id="chartYLabels">
+                  <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0</span>
+                </div>
+                <div class="chart-content">
+                  <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="bar-chart" id="weeklyChart"></div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot income-dot"></i> Pemasukan</span>
+                <span><i class="legend-dot expense-dot"></i> Pengeluaran</span>
+              </div>
+            </article>
+
+            <div class="dashboard-side-stack">
+              <article class="panel quick-budget-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">SOROTAN ANGGARAN</p><h3>Status bulan ini</h3></div>
+                  <button type="button" class="text-btn" data-slide="budget">Lihat detail →</button>
+                </div>
+                <div class="quick-budget-stats">
+                  <div>
+                    <small>Terpakai</small>
+                    <strong id="quickBudgetUsed">Rp0</strong>
+                  </div>
+                  <div class="align-right">
+                    <small>Batas</small>
+                    <strong id="quickBudgetLimit">Belum diatur</strong>
+                  </div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="quickBudgetProgress"></div></div>
+                <div class="budget-foot">
+                  <span id="quickBudgetHint">Atur batas anggaran bulananmu</span>
+                  <strong id="quickBudgetPercent">—</strong>
+                </div>
+              </article>
+
+              <article class="panel recent-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">AKTIVITAS TERBARU</p><h3>Transaksi terakhir</h3></div>
+                  <button type="button" class="text-btn" data-slide="transactions">Semua →</button>
+                </div>
+                <div class="recent-list" id="recentTransactions">
+                  <p class="recent-empty">Belum ada transaksi di periode ini.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <!-- SLIDE 2: TRANSAKSI -->
+        <section class="view-slide" id="view-transactions" data-view="transactions">
+          <div class="slide-hero-strip transactions-strip">
+            <div>
+              <p class="eyebrow">BUKU KAS HARIAN</p>
+              <h2>Daftar &amp; Riwayat Transaksi</h2>
+              <p class="strip-desc">Ketuk transaksi untuk mengedit, atau gunakan filter &amp; pencarian di bawah.</p>
+            </div>
+            <div class="strip-metrics">
+              <div class="mini-stat income">
+                <small>Pemasukan (tampil)</small>
+                <strong id="txFilteredIncome">Rp0</strong>
+              </div>
+              <div class="mini-stat expense">
+                <small>Pengeluaran (tampil)</small>
+                <strong id="txFilteredExpense">Rp0</strong>
+              </div>
+            </div>
+          </div>
+
+          <section class="panel transactions-panel">
+            <div class="panel-heading transaction-heading">
+              <div><p class="eyebrow">CATATAN PERIODE TERPILIH</p><h3>Riwayat transaksi</h3></div>
+              <div class="table-actions">
+                <div class="search-box">
+                  <span>⌕</span>
+                  <input type="search" id="searchInput" placeholder="Cari nama / catatan...">
+                </div>
+                <select id="typeFilter" aria-label="Filter jenis">
+                  <option value="all">Semua jenis</option>
+                  <option value="expense">Pengeluaran</option>
+                  <option value="income">Pemasukan</option>
+                </select>
+                <select id="categoryFilter" aria-label="Filter kategori">
+                  <option value="all">Semua kategori</option>
+                </select>
+                <button type="button" class="outline-btn" id="exportBtn">↓ Ekspor CSV</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>TRANSAKSI</th>
+                    <th>KATEGORI</th>
+                    <th>TANGGAL</th>
+                    <th>JENIS</th>
+                    <th class="amount-col">JUMLAH</th>
+                    <th class="action-col">AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionBody">
+                  <tr><td colspan="6" class="empty-state">Belum ada transaksi. Mulai catat pemasukan atau pengeluaranmu.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="transactionCount">0 transaksi</span>
+              <span>Menampilkan transaksi pada periode terpilih</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- SLIDE 3: ANGGARAN -->
+        <section class="view-slide" id="view-budget" data-view="budget">
+          <div class="slide-hero-strip budget-strip">
+            <div>
+              <p class="eyebrow">KENDALI PENGELUARAN</p>
+              <h2>Ringkasan &amp; Batas Anggaran</h2>
+              <p class="strip-desc">Pantau batas pengeluaran bulanan, distribusi kategori, dan pengingat otomatis.</p>
+            </div>
+            <button type="button" class="primary-btn" id="editBudgetBtnHero">✎ Atur anggaran</button>
+          </div>
+
+          <section class="budget-grid">
+            <article class="panel budget-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">BATAS PENGELUARAN</p><h3>Anggaran bulanan</h3></div>
+                <span class="budget-icon">◎</span>
+              </div>
+              <div class="budget-amount-row">
+                <div><small>Batas anggaran</small><strong id="budgetValue">Belum diatur</strong></div>
+                <button type="button" class="text-btn" id="editBudgetBtn">Atur anggaran</button>
+              </div>
+              <div class="progress-track large"><div class="progress-fill" id="budgetProgress"></div></div>
+              <div class="budget-foot">
+                <span id="budgetUsed">Rp0 digunakan</span>
+                <strong id="budgetPercent">—</strong>
+              </div>
+              <div class="budget-substats">
+                <div class="substat-box">
+                  <small>Sisa anggaran</small>
+                  <strong id="budgetRemaining">—</strong>
+                </div>
+                <div class="substat-box">
+                  <small>Rata-rata keluar / hari</small>
+                  <strong id="dailyAvgExpense">Rp0</strong>
+                </div>
+              </div>
+              <div class="budget-message" id="budgetMessage">Atur batas anggaran agar pengeluaran lebih terkontrol.</div>
+            </article>
+
+            <article class="panel category-breakdown-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">DISTRIBUSI KATEGORI</p><h3>Pengeluaran per kategori</h3></div>
+                <span class="panel-tag" id="categoryBreakdownTag">Bulan ini</span>
+              </div>
+              <div class="category-bars" id="categoryBreakdown">
+                <p class="recent-empty">Belum ada pengeluaran pada periode ini.</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel notification-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">PENGINGAT OTOMATIS</p><h3>Notifikasi RuangUang</h3></div>
+              <span class="notification-bell">🔔</span>
+            </div>
+            <p class="notification-description">Aktifkan notifikasi untuk mendapatkan pengingat pencatatan harian dan peringatan saat pengeluaran mendekati anggaran.</p>
+            <div class="notification-settings">
+              <label class="setting-row">
+                <span><strong>Pengingat catat keuangan harian</strong><small>Ingatkan saya untuk mencatat transaksi setiap hari</small></span>
+                <input type="checkbox" id="dailyReminder">
+              </label>
+              <div class="reminder-time-row">
+                <label for="reminderTime">Waktu pengingat</label>
+                <input type="time" id="reminderTime" value="20:00">
+              </div>
+              <label class="setting-row">
+                <span><strong>Peringatan anggaran 80%</strong><small>Beri tahu saat pengeluaran mencapai 80% anggaran</small></span>
+                <input type="checkbox" id="alert80" checked>
+              </label>
+              <label class="setting-row">
+                <span><strong>Peringatan anggaran 100%</strong><small>Beri tahu saat pengeluaran mencapai atau melewati anggaran</small></span>
+                <input type="checkbox" id="alert100" checked>
+              </label>
+            </div>
+            <div class="notification-actions">
+              <span class="notification-status" id="notificationStatus">Notifikasi belum diaktifkan</span>
+              <button type="button" class="primary-btn" id="enableNotifications">Aktifkan notifikasi</button>
+            </div>
+            <p class="notification-footnote">Pengingat terjadwal dan pemeriksaan anggaran berjalan saat RuangUang sedang dibuka. Notifikasi saat aplikasi benar-benar tertutup memerlukan layanan push dan server tambahan.</p>
+          </section>
+        </section>
+
+      </div>
+
+      <footer class="footer">RuangUang <span>•</span> Kelola uang dengan lebih sadar.</footer>
+    </main>
+
+    <!-- Navigasi Bawah Khusus Mobile -->
+    <nav class="mobile-bottom-nav" aria-label="Menu cepat mobile">
+      <button type="button" class="bottom-nav-btn active" data-slide="dashboard">
+        <span class="bnav-icon">▦</span>
+        <small>Ringkasan</small>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-slide="transactions">
+        <span class="bnav-icon">↕</span>
+        <small>Transaksi</small>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-slide="budget">
+        <span class="bnav-icon">◷</span>
+        <small>Anggaran</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL TRANSAKSI -->
+  <div class="modal-backdrop" id="transactionModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">CATAT KEUANGAN</p><h2 id="modalTitle">Tambah transaksi</h2></div>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="transactionForm">
+        <input type="hidden" id="transactionId">
+        <label>Jenis transaksi</label>
+        <div class="type-toggle">
+          <button type="button" class="type-option active" data-type="expense">Pengeluaran</button>
+          <button type="button" class="type-option" data-type="income">Pemasukan</button>
+        </div>
+        <input type="hidden" id="transactionType" value="expense">
+        <label for="description">Nama transaksi</label>
+        <input id="description" type="text" placeholder="Contoh: Makan siang, uang saku" maxlength="70" required>
+        <div class="form-row">
+          <div>
+            <label for="amount">Jumlah (Rp)</label>
+            <input id="amount" type="number" min="1" step="1" placeholder="50000" required>
+          </div>
+          <div>
+            <label for="category">Kategori</label>
+            <select id="category" required></select>
+          </div>
+        </div>
+        <label for="transactionDate">Tanggal</label>
+        <input id="transactionDate" type="date" required>
+        <label for="note">Catatan <span class="optional">(opsional)</span></label>
+        <textarea id="note" rows="2" placeholder="Tambahkan keterangan jika perlu"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="cancelModal">Batal</button>
+          <button type="submit" class="primary-btn">Simpan transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ANGGARAN -->
+  <div class="modal-backdrop" id="budgetModal" aria-hidden="true">
+    <div class="modal budget-modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">RENCANA KEUANGAN</p><h2>Atur anggaran bulanan</h2></div>
+        <button type="button" class="close-btn" id="closeBudgetModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="budgetForm">
+        <label for="budgetInput">Batas pengeluaran per bulan (Rp)</label>
+        <input type="number" id="budgetInput" min="1" step="1" placeholder="Contoh: 1500000" required>
+        <p class="helper-text">Anggaran digunakan untuk membandingkan total pengeluaran pada bulan yang dipilih.</p>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="cancelBudget">Batal</button>
+          <button type="submit" class="primary-btn">Simpan anggaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL / NAMA PENGGUNA -->
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal profile-modal">
+      <div class="modal-heading">
+        <div><p class="eyebrow">PERSONALISASI</p><h2>Halo! Siapa namamu?</h2></div>
+        <button type="button" class="close-btn" id="closeProfileModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="profileForm">
+        <label for="userNameInput">Nama panggilan</label>
+        <input type="text" id="userNameInput" maxlength="30" placeholder="Contoh: Raka, Nadia, Budi" required>
+
+        <label>Pilih warna tema avatar</label>
+        <div class="avatar-color-picker" id="avatarColorPicker">
+          <button type="button" class="color-dot active" data-theme="emerald" style="background:linear-gradient(135deg,#5be0b5,#18ad80)" aria-label="Emerald"></button>
+          <button type="button" class="color-dot" data-theme="violet" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)" aria-label="Ungu"></button>
+          <button type="button" class="color-dot" data-theme="ocean" style="background:linear-gradient(135deg,#38bdf8,#2563eb)" aria-label="Biru"></button>
+          <button type="button" class="color-dot" data-theme="sunset" style="background:linear-gradient(135deg,#fb923c,#ec4899)" aria-label="Senja"></button>
+          <button type="button" class="color-dot" data-theme="gold" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)" aria-label="Emas"></button>
+        </div>
+
+        <p class="helper-text">Nama ini akan tampil sebagai sapaan hangat di beranda RuangUang.</p>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="cancelProfile">Nanti saja</button>
+          <button type="submit" class="primary-btn">Simpan sapaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
